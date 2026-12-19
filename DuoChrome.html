@@ -1,0 +1,612 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>DuoChrome</title>
+<meta name="claude:search" content="Landing and download page for DuoChrome, a free Windows app by doublep1ay that gives each game its own color filter profile, a custom crosshair overlay and shareable profile codes. Has an interactive before and after color demo and an English and Hebrew language switch. Similar to game color filter tools and crosshair overlay apps.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Heebo:wght@400;600;800;900&display=swap">
+<style>
+  /* Layout: one tall page. Hero splits copy and a live before/after demo; below it a plain list of features, three steps, FAQ. */
+  :root {
+    --bg: #06080d; --panel: #0f131b; --line: #232c3b; --tx: #eef2f8; --mu: #93a0b4;
+    --cy: #19e3ff; --mg: #ff2bd6; --ok: #3ddc97;
+    --grad: linear-gradient(100deg, var(--cy), var(--mg));
+    --disp: 'Archivo Black', 'Heebo', 'Arial Black', sans-serif;
+    --body: 'Heebo', system-ui, 'Segoe UI', Arial, sans-serif;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--tx); font: 400 17px/1.6 var(--body);
+         padding-block: 0 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+         background-image: radial-gradient(900px 520px at 85% -5%, rgba(255,43,214,.16), transparent 60%), radial-gradient(800px 500px at -5% 20%, rgba(25,227,255,.13), transparent 60%);
+         background-repeat: no-repeat; }
+  html[lang=he] .disp { font-family: var(--body); font-weight: 900; text-transform: none; letter-spacing: 0; }
+  .wrap { max-width: 1120px; margin-inline: auto; }
+  .disp { font-family: var(--disp); text-transform: uppercase; letter-spacing: .01em; line-height: 1.02; margin: 0; }
+  .grad { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  a { color: inherit; }
+
+  nav { display: flex; align-items: center; gap: 14px; padding-block: 20px; }
+  .brand { display: flex; align-items: center; gap: 10px; font: 400 15px var(--disp); letter-spacing: .22em; text-decoration: none; direction: ltr; }
+  .brand img { width: 34px; height: 34px; }
+  .lang { margin-inline-start: auto; display: inline-flex; border: 1px solid var(--line); border-radius: 99px; overflow: hidden; }
+  .lang button { border: 0; background: transparent; color: var(--mu); padding: 7px 16px; font: 600 14px var(--body); cursor: pointer; }
+  .lang button[aria-pressed=true] { background: var(--panel); color: var(--tx); box-shadow: inset 0 -2px 0 var(--cy); }
+  .lang button:focus-visible, .btn:focus-visible, .chip:focus-visible, summary:focus-visible { outline: 3px solid var(--cy); outline-offset: 2px; }
+
+  .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 48px; align-items: center; padding-block: 36px 72px; }
+  .hero h1 { font-size: clamp(40px, 6vw, 76px); }
+  .hero p.lead { font-size: 20px; color: #c3cddb; max-width: 34em; margin: 22px 0 30px; }
+  .btn { display: inline-flex; align-items: center; gap: 12px; padding: 17px 30px; border-radius: 16px; border: 0; background: var(--grad); color: #06080d; font: 800 18px var(--body); text-decoration: none; cursor: pointer; }
+  .btn[aria-disabled=true] { background: var(--panel); color: var(--mu); border: 1px dashed #3a4a66; cursor: default; }
+  .btn svg { width: 22px; height: 22px; }
+  .meta { margin-top: 14px; color: var(--mu); font-size: 14px; }
+
+  .demo { min-width: 0; }
+  .stage { position: relative; direction: ltr; aspect-ratio: 16 / 11; border-radius: 22px; overflow: hidden; border: 1px solid rgba(255,255,255,.14); box-shadow: 0 30px 90px rgba(0,0,0,.55), 0 0 80px rgba(255,43,214,.14); background: #000; touch-action: pan-y; }
+  .stage .lay { position: absolute; inset: 0; }
+  .stage svg.art { display: block; width: 100%; height: 100%; }
+  .stage .filtered { filter: url(#duoF); }
+  .stage .bar { position: absolute; top: 0; bottom: 0; width: 4px; margin-left: -2px; background: #fff; box-shadow: 0 0 20px 3px rgba(25,227,255,.8); pointer-events: none; }
+  .stage .bar i { position: absolute; top: 50%; left: 50%; width: 38px; height: 38px; margin: -19px 0 0 -19px; border-radius: 50%; background: #fff; box-shadow: 0 0 24px rgba(255,43,214,.9); }
+  .stage input[type=range] { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; margin: 0; }
+  .stage .lbl { position: absolute; top: 12px; font: 700 12px var(--body); letter-spacing: .16em; padding: 6px 10px; border-radius: 8px; background: rgba(0,0,0,.62); color: #dbe4f0; pointer-events: none; }
+  .stage .xh { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; }
+  .stage .xh > div { width: 46%; aspect-ratio: 1; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .chip { border: 1px solid var(--line); background: var(--panel); color: var(--tx); border-radius: 99px; padding: 8px 16px; font: 600 14px var(--body); cursor: pointer; }
+  .chip[aria-pressed=true] { border-color: transparent; background: linear-gradient(var(--panel), var(--panel)) padding-box, var(--grad) border-box; border: 1px solid transparent; }
+  .chip.xhbtn { margin-inline-start: auto; }
+
+  section { padding-block: 56px 0; }
+  h2.disp { font-size: clamp(30px, 4vw, 48px); margin-bottom: 28px; }
+  .feats { display: grid; gap: 0; border-top: 1px solid var(--line); }
+  .feat { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 28px; padding-block: 28px; border-bottom: 1px solid var(--line); }
+  .feat h3 { margin: 0; font: 800 24px/1.2 var(--body); }
+  .feat h3 span { display: block; font: 600 12px var(--body); letter-spacing: .18em; color: var(--cy); text-transform: uppercase; margin-bottom: 8px; }
+  html[lang=he] .feat h3 span { letter-spacing: .04em; }
+  .feat p { margin: 0; color: #c3cddb; max-width: 40em; }
+  .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; counter-reset: s; padding: 0; list-style: none; margin: 0; }
+  .steps li { counter-increment: s; border-top: 3px solid; border-image: var(--grad) 1; padding-top: 18px; }
+  .steps li::before { content: counter(s); display: block; font: 400 34px var(--disp); margin-bottom: 6px; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .steps b { display: block; font-size: 20px; margin-bottom: 6px; }
+  .steps span { color: #c3cddb; }
+  details { border-bottom: 1px solid var(--line); padding-block: 18px; }
+  details:first-of-type { border-top: 1px solid var(--line); }
+  summary { cursor: pointer; font: 700 19px var(--body); list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: '+'; color: var(--cy); font-size: 26px; line-height: 1; }
+  details[open] summary::after { content: '\2212'; }
+  details p { margin: 12px 0 0; color: #c3cddb; max-width: 46em; }
+  .final { text-align: center; padding-block: 72px 24px; }
+  .final .disp { font-size: clamp(34px, 5vw, 60px); margin-bottom: 26px; }
+  footer { text-align: center; color: var(--mu); font-size: 14px; padding-top: 36px; border-top: 1px solid var(--line); margin-top: 48px; }
+
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: minmax(0, 1fr); gap: 32px; padding-block: 16px 48px; }
+    .feat { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    .steps { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .hero h1, .hero .lead, .hero .cta { animation: rise .6s both; }
+    .hero .lead { animation-delay: .08s; } .hero .cta { animation-delay: .16s; }
+    @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+  }
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="duoF" color-interpolation-filters="sRGB"><feColorMatrix id="duoM" type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 1 0"/></filter></svg>
+
+<div class="wrap">
+  <nav>
+    <a class="brand" href="#top"><img id="logo" alt="" src="">DUOCHROME</a>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      <button type="button" data-lang="he" aria-pressed="false">עב</button>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
+    <div>
+      <h1 class="disp"><span data-i="h1a"></span><br><span class="grad" data-i="h1b"></span></h1>
+      <p class="lead" data-i="lead"></p>
+      <div class="cta">
+        <a class="btn" id="dl" href="#" aria-disabled="true">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 19h14" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span id="dltxt"></span>
+        </a>
+        <div class="meta" data-i="meta"></div>
+      </div>
+    </div>
+    <div class="demo">
+      <div class="stage" id="stage">
+        <div class="lay" id="base"></div>
+        <div class="lay filtered" id="top2"></div>
+        <div class="xh" id="xh" hidden><div id="xhsvg"></div></div>
+        <span class="lbl" style="left:12px" data-i="orig"></span>
+        <span class="lbl" style="right:12px;background:var(--grad);color:#06080d" data-i="filt"></span>
+        <div class="bar" id="bar"><i></i></div>
+        <input type="range" id="split" min="0" max="100" value="55" aria-label="Compare original and filtered">
+      </div>
+      <div class="chips" id="chips"></div>
+    </div>
+  </header>
+
+  <section>
+    <h2 class="disp" data-i="fh"></h2>
+    <div class="feats">
+      <div class="feat"><h3><span data-i="f1k"></span><b data-i="f1t"></b></h3><p data-i="f1p"></p></div>
+      <div class="feat"><h3><span data-i="f2k"></span><b data-i="f2t"></b></h3><p data-i="f2p"></p></div>
+      <div class="feat"><h3><span data-i="f3k"></span><b data-i="f3t"></b></h3><p data-i="f3p"></p></div>
+      <div class="feat"><h3><span data-i="f4k"></span><b data-i="f4t"></b></h3><p data-i="f4p"></p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="disp" data-i="sh"></h2>
+    <ol class="steps">
+      <li><b data-i="s1t"></b><span data-i="s1p"></span></li>
+      <li><b data-i="s2t"></b><span data-i="s2p"></span></li>
+      <li><b data-i="s3t"></b><span data-i="s3p"></span></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2 class="disp" data-i="qh"></h2>
+    <details><summary data-i="q1"></summary><p data-i="a1"></p></details>
+    <details><summary data-i="q2"></summary><p data-i="a2"></p></details>
+    <details><summary data-i="q3"></summary><p data-i="a3"></p></details>
+    <details><summary data-i="q4"></summary><p data-i="a4"></p></details>
+    <details><summary data-i="q5"></summary><p data-i="a5"></p></details>
+  </section>
+
+  <div class="final">
+    <h2 class="disp"><span data-i="endA"></span> <span class="grad" data-i="endB"></span></h2>
+    <a class="btn" id="dl2" href="#" aria-disabled="true"><span id="dltxt2"></span></a>
+  </div>
+  <footer><span data-i="foot"></span></footer>
+</div>
+
+<script>
+/* ---- shared color + crosshair code from the app itself ---- */
+const F = (function () { const module = { exports: {} }; 'use strict';
+/**
+ * Color math for DuoChrome.
+ *
+ * Windows' Magnification API (MagSetFullscreenColorEffect) takes a 5x5 matrix
+ * used with ROW vectors:  [R G B A 1] * M  ->  [R' G' B' A' 1].
+ * All matrices here are flat arrays of 25 numbers in that convention, so
+ * M[i*5 + j] = how much input channel i contributes to output channel j,
+ * and row 4 is the constant offset.
+ */
+
+const IDENTITY = [
+  1, 0, 0, 0, 0,
+  0, 1, 0, 0, 0,
+  0, 0, 1, 0, 0,
+  0, 0, 0, 1, 0,
+  0, 0, 0, 0, 1,
+];
+
+const LIMITS = {
+  brightness: [-100, 100],
+  contrast: [-100, 100],
+  saturation: [-100, 100],
+  hue: [-180, 180],
+  temperature: [-100, 100],
+  tint: [-100, 100],
+};
+
+const DEFAULT_FILTER = {
+  preset: 'default',
+  brightness: 0,
+  contrast: 0,
+  saturation: 0,
+  hue: 0,
+  temperature: 0,
+  tint: 0,
+};
+
+const PRESET_LIST = [
+  { id: 'default', label: 'Original', values: {} },
+  { id: 'vivid', label: 'Vivid', values: { saturation: 38, contrast: 12 } },
+  { id: 'competitive', label: 'Competitive', values: { brightness: 10, contrast: 28, saturation: 22 } },
+  { id: 'cinematic', label: 'Cinematic', values: { contrast: 18, saturation: -12, temperature: -14, tint: 6 } },
+  { id: 'night', label: 'Night Shift', values: { brightness: -12, temperature: 42, saturation: -6 } },
+  { id: 'cool', label: 'Ice', values: { temperature: -38, saturation: 10, contrast: 6 } },
+  { id: 'retro', label: 'Retro', values: { temperature: 26, saturation: 16, contrast: 10, hue: -8 } },
+  { id: 'noir', label: 'Noir', values: { saturation: -100, contrast: 24 } },
+];
+
+function clamp(v, lo, hi) {
+  return Math.min(hi, Math.max(lo, v));
+}
+
+function sanitizeFilter(input) {
+  const src = input && typeof input === 'object' ? input : {};
+  const out = { ...DEFAULT_FILTER };
+  for (const key of Object.keys(LIMITS)) {
+    const n = Number(src[key]);
+    out[key] = Number.isFinite(n) ? Math.round(clamp(n, LIMITS[key][0], LIMITS[key][1])) : 0;
+  }
+  const known = PRESET_LIST.some((p) => p.id === src.preset);
+  out.preset = known ? src.preset : src.preset === 'custom' ? 'custom' : 'default';
+  return out;
+}
+
+function mul5(a, b) {
+  const out = new Array(25).fill(0);
+  for (let i = 0; i < 5; i++) {
+    for (let j = 0; j < 5; j++) {
+      let s = 0;
+      for (let k = 0; k < 5; k++) s += a[i * 5 + k] * b[k * 5 + j];
+      out[i * 5 + j] = s;
+    }
+  }
+  return out;
+}
+
+// Take a 3x3 matrix written for COLUMN vectors (out = A * in) and embed its
+// transpose into a 5x5 row-vector matrix.
+function fromColumn3(A) {
+  const m = IDENTITY.slice();
+  for (let r = 0; r < 3; r++) {
+    for (let c = 0; c < 3; c++) m[c * 5 + r] = A[r][c];
+  }
+  return m;
+}
+
+function saturationMatrix(s) {
+  const lr = 0.2126, lg = 0.7152, lb = 0.0722;
+  return fromColumn3([
+    [lr * (1 - s) + s, lg * (1 - s), lb * (1 - s)],
+    [lr * (1 - s), lg * (1 - s) + s, lb * (1 - s)],
+    [lr * (1 - s), lg * (1 - s), lb * (1 - s) + s],
+  ]);
+}
+
+function hueMatrix(deg) {
+  const a = (deg * Math.PI) / 180;
+  const c = Math.cos(a), s = Math.sin(a);
+  return fromColumn3([
+    [0.213 + c * 0.787 - s * 0.213, 0.715 - c * 0.715 - s * 0.715, 0.072 - c * 0.072 + s * 0.928],
+    [0.213 - c * 0.213 + s * 0.143, 0.715 + c * 0.285 + s * 0.14, 0.072 - c * 0.072 - s * 0.283],
+    [0.213 - c * 0.213 - s * 0.787, 0.715 - c * 0.715 + s * 0.715, 0.072 + c * 0.928 + s * 0.072],
+  ]);
+}
+
+function whiteBalanceMatrix(temperature, tint) {
+  const t = temperature / 100;
+  const g = tint / 100;
+  const m = IDENTITY.slice();
+  m[0] = 1 + 0.25 * t; // red up when warm
+  m[6] = 1 - 0.2 * g; // green down when magenta
+  m[12] = 1 - 0.25 * t; // blue down when warm
+  return m;
+}
+
+function contrastBrightnessMatrix(contrast, brightness) {
+  const c = 1 + contrast / 100;
+  const b = brightness / 250;
+  const offset = 0.5 * (1 - c) + b;
+  const m = IDENTITY.slice();
+  m[0] = c;
+  m[6] = c;
+  m[12] = c;
+  m[20] = offset;
+  m[21] = offset;
+  m[22] = offset;
+  return m;
+}
+
+/** Build the 25-number matrix for a filter settings object. */
+function buildMatrix(filter) {
+  const f = sanitizeFilter(filter);
+  let m = saturationMatrix(1 + f.saturation / 100);
+  m = mul5(m, hueMatrix(f.hue));
+  m = mul5(m, whiteBalanceMatrix(f.temperature, f.tint));
+  m = mul5(m, contrastBrightnessMatrix(f.contrast, f.brightness));
+  return m;
+}
+
+function isIdentityFilter(filter) {
+  const f = sanitizeFilter(filter);
+  return Object.keys(LIMITS).every((k) => f[k] === 0);
+}
+
+module.exports = {
+  IDENTITY,
+  LIMITS,
+  DEFAULT_FILTER,
+  PRESET_LIST,
+  sanitizeFilter,
+  buildMatrix,
+  isIdentityFilter,
+  mul5,
+};
+ return module.exports; })();
+const CH = (function () { const module = { exports: {} }; 'use strict';
+/**
+ * Crosshair settings, presets and SVG drawing.
+ * Pure functions with no DOM and no Electron, so the main process, the overlay
+ * window, the editor preview and the server can all use the same file.
+ */
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory();
+  else root.DuoCrosshair = factory();
+})(typeof self !== 'undefined' ? self : this, function () {
+  const STYLES = ['cross', 'tshape', 'x', 'circle', 'dot'];
+
+  const LIMITS = {
+    size: [2, 60],
+    thickness: [1, 10],
+    gap: [0, 30],
+    opacity: [10, 100],
+    dotSize: [1, 16],
+    offsetX: [-300, 300],
+    offsetY: [-300, 300],
+  };
+
+  const DEFAULT_CROSSHAIR = {
+    enabled: false,
+    preset: 'duo',
+    style: 'cross',
+    color: '#19e3ff',
+    dotColor: '#ff2bd6',
+    size: 8,
+    thickness: 2,
+    gap: 5,
+    opacity: 100,
+    dot: true,
+    dotSize: 2,
+    outline: true,
+    offsetX: 0,
+    offsetY: 0,
+  };
+
+  const PRESET_LIST = [
+    { id: 'duo', label: 'Duo', values: {} },
+    { id: 'classic', label: 'Classic Green', values: { style: 'cross', color: '#00ff3c', dot: false, size: 8, gap: 4, thickness: 2 } },
+    { id: 'tinydot', label: 'Tiny Dot', values: { style: 'dot', color: '#ff3b3b', dotColor: '#ff3b3b', dotSize: 3, dot: true } },
+    { id: 'ring', label: 'Neon Ring', values: { style: 'circle', color: '#19e3ff', dotColor: '#19e3ff', size: 12, thickness: 2, dot: true, dotSize: 2 } },
+    { id: 'tactical', label: 'Tactical T', values: { style: 'tshape', color: '#ffe14d', dotColor: '#ffe14d', dot: false, size: 10, gap: 3, thickness: 2 } },
+    { id: 'pin', label: 'Pin Cross', values: { style: 'cross', color: '#ffffff', dotColor: '#ffffff', dot: false, size: 6, gap: 2, thickness: 1 } },
+    { id: 'xmark', label: 'X-Mark', values: { style: 'x', color: '#ff3b3b', dotColor: '#ff3b3b', dot: false, size: 8, gap: 4, thickness: 2 } },
+    { id: 'hotpink', label: 'Hot Pink', values: { style: 'cross', color: '#ff2bd6', dotColor: '#ff2bd6', dot: false, size: 10, gap: 6, thickness: 3 } },
+  ];
+
+  const HEX = /^#[0-9a-f]{6}$/i;
+  const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+
+  /** Returns a complete, safe crosshair object (or null when given nothing usable). */
+  function sanitizeCrosshair(input) {
+    if (!input || typeof input !== 'object') return null;
+    const out = { ...DEFAULT_CROSSHAIR };
+    out.enabled = input.enabled === true;
+    out.style = STYLES.includes(input.style) ? input.style : DEFAULT_CROSSHAIR.style;
+    out.color = HEX.test(input.color) ? input.color.toLowerCase() : DEFAULT_CROSSHAIR.color;
+    out.dotColor = HEX.test(input.dotColor) ? input.dotColor.toLowerCase() : out.color;
+    for (const key of Object.keys(LIMITS)) {
+      const n = Number(input[key]);
+      out[key] = Number.isFinite(n) ? Math.round(clamp(n, LIMITS[key][0], LIMITS[key][1])) : DEFAULT_CROSSHAIR[key];
+    }
+    out.dot = input.dot === true || out.style === 'dot';
+    out.outline = input.outline !== false;
+    const known = PRESET_LIST.some((p) => p.id === input.preset);
+    out.preset = known ? input.preset : input.preset === 'custom' ? 'custom' : 'custom';
+    return out;
+  }
+
+  const f = (n) => Math.round(n * 100) / 100;
+
+  /**
+   * Draw the crosshair as an SVG string. One SVG unit equals one screen pixel;
+   * the crosshair sits at the center of a `units` x `units` square.
+   */
+  function svg(input, units = 280) {
+    const c = sanitizeCrosshair(input) || { ...DEFAULT_CROSSHAIR };
+    const mid = units / 2;
+    const t = c.thickness;
+    const half = t % 2 ? 0.5 : 0; // keeps 1px / 3px lines sharp
+    const segs = [];
+
+    const arm = (dx, dy) => {
+      // dx,dy are unit directions along an axis (or diagonal for the X style)
+      const diag = dx !== 0 && dy !== 0;
+      const k = diag ? Math.SQRT1_2 : 1;
+      const x1 = mid + dx * (c.gap * k) + (dx === 0 ? half : 0);
+      const y1 = mid + dy * (c.gap * k) + (dy === 0 ? half : 0);
+      const x2 = mid + dx * ((c.gap + c.size) * k) + (dx === 0 ? half : 0);
+      const y2 = mid + dy * ((c.gap + c.size) * k) + (dy === 0 ? half : 0);
+      segs.push([x1, y1, x2, y2, k]);
+    };
+
+    if (c.style === 'cross') { arm(1, 0); arm(-1, 0); arm(0, 1); arm(0, -1); }
+    if (c.style === 'tshape') { arm(1, 0); arm(-1, 0); arm(0, 1); }
+    if (c.style === 'x') { arm(1, 1); arm(-1, 1); arm(1, -1); arm(-1, -1); }
+
+    const line = (s, width, color, grow) => {
+      const [x1, y1, x2, y2] = s;
+      const len = Math.hypot(x2 - x1, y2 - y1) || 1;
+      const ux = (x2 - x1) / len, uy = (y2 - y1) / len;
+      return `<line x1="${f(x1 - ux * grow)}" y1="${f(y1 - uy * grow)}" x2="${f(x2 + ux * grow)}" y2="${f(y2 + uy * grow)}" stroke="${color}" stroke-width="${width}" stroke-linecap="butt"/>`;
+    };
+
+    let out = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${units} ${units}" width="100%" height="100%" shape-rendering="geometricPrecision"><g opacity="${f(c.opacity / 100)}">`;
+
+    if (c.outline) {
+      for (const s of segs) out += line(s, t + 2, '#000000', 1);
+      if (c.style === 'circle') out += `<circle cx="${mid}" cy="${mid}" r="${c.size}" fill="none" stroke="#000000" stroke-width="${t + 2}"/>`;
+      if (c.dot) out += `<circle cx="${mid}" cy="${mid}" r="${f(c.dotSize / 2 + 1)}" fill="#000000"/>`;
+    }
+    for (const s of segs) out += line(s, t, c.color, 0);
+    if (c.style === 'circle') out += `<circle cx="${mid}" cy="${mid}" r="${c.size}" fill="none" stroke="${c.color}" stroke-width="${t}"/>`;
+    if (c.dot) out += `<circle cx="${mid}" cy="${mid}" r="${f(c.dotSize / 2)}" fill="${c.dotColor}"/>`;
+
+    return `${out}</g></svg>`;
+  }
+
+  return { STYLES, LIMITS, DEFAULT_CROSSHAIR, PRESET_LIST, sanitizeCrosshair, svg };
+});
+ return module.exports; })();
+
+/* ---- set this to the real installer link to turn the button on ---- */
+const DOWNLOAD_URL = 'https://github.com/rvpsrvps50-cmyk/duochrome/releases/download/v1.1.1/DuoChrome-Setup-1.1.1.exe';
+const LOGO = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzE2MWQyZSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwNjA4MGQiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImN5IiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzAwZjVmZiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxZThmZmYiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9Im1nIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2ZmMmJkNiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmZjRhNmUiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8ZmlsdGVyIGlkPSJnbG93IiB4PSItMzAlIiB5PSItMzAlIiB3aWR0aD0iMTYwJSIgaGVpZ2h0PSIxNjAlIj4KICAgICAgPGZlR2F1c3NpYW5CbHVyIHN0ZERldmlhdGlvbj0iMTQiLz4KICAgIDwvZmlsdGVyPgogIDwvZGVmcz4KCiAgPHJlY3Qgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIHJ4PSIxMTIiIGZpbGw9InVybCgjYmcpIi8+CiAgPHJlY3QgeD0iNSIgeT0iNSIgd2lkdGg9IjUwMiIgaGVpZ2h0PSI1MDIiIHJ4PSIxMDgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLW9wYWNpdHk9IjAuMDkiIHN0cm9rZS13aWR0aD0iMyIvPgoKICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtMjEsLTEpIiBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjQ2IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgogICAgPCEtLSBzb2Z0IGdsb3cgYmVoaW5kIC0tPgogICAgPGcgZmlsdGVyPSJ1cmwoI2dsb3cpIiBvcGFjaXR5PSIwLjY1Ij4KICAgICAgPHBhdGggZD0iTTE5NiAzOTJWMTIySDI4OEE3MCA3MCAwIDAgMSAyODggMjYySDE5NiIgc3Ryb2tlPSIjMDBmNWZmIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtMjIsLTE0KSIvPgogICAgICA8cGF0aCBkPSJNMTk2IDM5MlYxMjJIMjg4QTcwIDcwIDAgMCAxIDI4OCAyNjJIMTk2IiBzdHJva2U9IiNmZjJiZDYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIyLDE0KSIvPgogICAgPC9nPgogICAgPCEtLSB0aGUgdHdvIFAnczogd2hlcmUgdGhleSBvdmVybGFwIHRoZSBjb2xvcnMgYWRkIHVwIHRvIHdoaXRlIC0tPgogICAgPHBhdGggZD0iTTE5NiAzOTJWMTIySDI4OEE3MCA3MCAwIDAgMSAyODggMjYySDE5NiIgc3Ryb2tlPSJ1cmwoI2N5KSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTIyLC0xNCkiLz4KICAgIDxwYXRoIGQ9Ik0xOTYgMzkyVjEyMkgyODhBNzAgNzAgMCAwIDEgMjg4IDI2MkgxOTYiIHN0cm9rZT0idXJsKCNtZykiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIyLDE0KSIgc3R5bGU9Im1peC1ibGVuZC1tb2RlOnNjcmVlbiIvPgogIDwvZz4KPC9zdmc+Cg==';
+
+const TXT = {
+  en: {
+    h1a: 'Your game.', h1b: 'Your colors.',
+    lead: 'DuoChrome gives every game its own color profile and switches to it the moment you launch. Add a custom crosshair and share your look with one code.',
+    meta: 'Free for Windows 10 and 11', dl: 'Download for Windows', dlsoon: 'Download link coming soon',
+    orig: 'ORIGINAL', filt: 'DUOCHROME', xh: 'Crosshair',
+    fh: 'What you get',
+    f1k: 'Profiles', f1t: 'Set it once per game', f1p: 'Pick a game, then tune brightness, contrast, saturation, hue and temperature. DuoChrome applies that look whenever the game is in front and goes back to normal when you leave it.',
+    f2k: 'Crosshair', f2t: 'A crosshair of your own', f2p: 'Five styles, eight presets, any color, size and gap. It floats above your game as a separate window and never touches game files.',
+    f3k: 'Sharing', f3t: 'Share with one code', f3p: 'Press Share and send the 8-character code to a friend. They paste it into DuoChrome and get your colors and your crosshair.',
+    f4k: 'Accounts', f4t: 'Follows you to any PC', f4p: 'Sign in on another computer and your games and profiles are already there. It keeps working offline, and it updates itself when a new version comes out.',
+    sh: 'Up and running in a minute',
+    s1t: 'Install and sign in', s1p: 'Create an account once. DuoChrome stays in the tray next to the clock.',
+    s2t: 'Add your game', s2p: 'Start the game, then pick it from the list. Or browse to its .exe file.',
+    s3t: 'Tune it and play', s3p: 'Drag the sliders or pick a preset. From then on it switches on by itself.',
+    qh: 'Questions',
+    q1: 'Is it free?', a1: 'Yes. DuoChrome is free to download and use.',
+    q2: 'Will it get me banned?', a2: 'DuoChrome does not inject anything into your game or change game files. The color filter is a Windows screen filter, and the crosshair is a separate window above the game. No tool can promise how every anti-cheat reacts, so test it in your game first, and skip the crosshair where a game forbids overlays.',
+    q3: 'The colors or crosshair do not show in my game.', a3: 'Switch the game to Borderless or Windowed Fullscreen. Exclusive Fullscreen hides overlays and can skip the filter.',
+    q4: 'Windows says it protected my PC.', a4: 'The installer is not code-signed yet, so Windows SmartScreen shows a warning for new apps. Click More info, then Run anyway.',
+    q5: 'Does it work on Mac or Linux?', a5: 'No. DuoChrome runs on Windows 10 and 11 only.',
+    endA: 'Ready to', endB: 'see it differently?', foot: 'DuoChrome by doublep1ay',
+    presets: ['Original', 'Vivid', 'Competitive', 'Night Shift', 'Ice', 'Noir'],
+  },
+  he: {
+    h1a: 'המשחק שלך.', h1b: 'הצבעים שלך.',
+    lead: 'DuoChrome נותן לכל משחק פרופיל צבעים משלו ועובר אליו ברגע שנכנסים למשחק. אפשר להוסיף crosshair משלך ולשתף את הלוק עם קוד אחד.',
+    meta: 'חינם ל-Windows 10 ו-11', dl: 'הורדה ל-Windows', dlsoon: 'קישור ההורדה יעלה בקרוב',
+    orig: 'מקור', filt: 'DUOCHROME', xh: 'Crosshair',
+    fh: 'מה מקבלים',
+    f1k: 'פרופילים', f1t: 'מגדירים פעם אחת לכל משחק', f1p: 'בוחרים משחק ומכוונים בהירות, ניגודיות, רוויה, גוון וטמפרטורה. DuoChrome מפעיל את הלוק הזה כשהמשחק בחזית וחוזר לרגיל כשיוצאים ממנו.',
+    f2k: 'Crosshair', f2t: 'Crosshair משלך', f2p: 'חמישה סגנונות, שמונה פריסטים, וכל צבע, גודל ורווח. הוא מרחף מעל המשחק כחלון נפרד ולא נוגע בקבצי המשחק.',
+    f3k: 'שיתוף', f3t: 'שיתוף עם קוד אחד', f3p: 'לוחצים Share ושולחים לחבר קוד בן 8 תווים. הוא מדביק אותו ב-DuoChrome ומקבל את הצבעים ואת ה-crosshair שלך.',
+    f4k: 'חשבון', f4t: 'עוקב אחריך לכל מחשב', f4p: 'נכנסים במחשב אחר והמשחקים והפרופילים כבר שם. זה ממשיך לעבוד גם בלי אינטרנט, ומתעדכן לבד כשיוצאת גרסה חדשה.',
+    sh: 'מוכן תוך דקה',
+    s1t: 'מתקינים ונכנסים', s1p: 'יוצרים חשבון פעם אחת. DuoChrome נשאר ליד השעון.',
+    s2t: 'מוסיפים משחק', s2p: 'מפעילים את המשחק ובוחרים אותו מהרשימה. אפשר גם לבחור את קובץ ה-exe.',
+    s3t: 'מכוונים ומשחקים', s3p: 'גוררים סליידרים או בוחרים פריסט. מכאן זה מופעל לבד.',
+    qh: 'שאלות נפוצות',
+    q1: 'זה חינם?', a1: 'כן. אפשר להוריד ולהשתמש ב-DuoChrome בחינם.',
+    q2: 'אפשר לקבל באן?', a2: 'DuoChrome לא מזריק שום דבר למשחק ולא משנה קבצי משחק. פילטר הצבע הוא פילטר מסך של Windows, וה-crosshair הוא חלון נפרד מעל המשחק. אף כלי לא יכול להבטיח איך כל אנטי-צ׳יט יגיב, אז כדאי לבדוק קודם במשחק שלכם, ולא להשתמש ב-crosshair במשחק שאוסר שכבות על המסך.',
+    q3: 'הצבעים או ה-crosshair לא מופיעים במשחק.', a3: 'צריך להעביר את המשחק ל-Borderless או Windowed Fullscreen. במסך מלא בלעדי (Exclusive Fullscreen) שכבות לא מוצגות והפילטר עלול לא לעבוד.',
+    q4: 'Windows כותב שהוא הגן על המחשב.', a4: 'ההתקנה עדיין לא חתומה דיגיטלית, ולכן SmartScreen של Windows מציג אזהרה לאפליקציות חדשות. לוחצים More info ואז Run anyway.',
+    q5: 'זה עובד ב-Mac או ב-Linux?', a5: 'לא. DuoChrome עובד רק ב-Windows 10 ו-11.',
+    endA: 'מוכנים', endB: 'לראות אחרת?', foot: 'DuoChrome מאת doublep1ay',
+    presets: ['מקור', 'חי', 'תחרותי', 'לילה', 'קרח', 'שחור-לבן'],
+  },
+};
+const PRESET_IDS = ['default', 'vivid', 'competitive', 'night', 'cool', 'noir'];
+const ZERO = { brightness: 0, contrast: 0, saturation: 0, hue: 0, temperature: 0, tint: 0 };
+const params = (id) => ({ ...ZERO, ...F.PRESET_LIST.find((p) => p.id === id).values });
+
+/* ---- game-style scene (same art as the app preview) ---- */
+let artN = 0;
+function art() {
+  const n = ++artN;
+  let s = 7, win = '', towers = '';
+  const cols = ['#19e3ff', '#ff2bd6', '#ffd23f', '#ff4a3d', '#3dff8b', '#ffffff'];
+  const rnd = () => { s = (s * 16807) % 2147483647; return s / 2147483647; };
+  [[40, 330, 120], [170, 260, 90], [270, 360, 140], [420, 290, 100], [530, 380, 150], [690, 300, 110], [810, 350, 130]].forEach(([x, h, w]) => {
+    const top = 560 - h;
+    towers += `<rect x="${x}" y="${top}" width="${w}" height="${h + 40}" fill="#150f2b"/>`;
+    for (let yy = top + 18; yy < 560; yy += 28) for (let xx = x + 12; xx < x + w - 14; xx += 24) {
+      if (rnd() > 0.42) win += `<rect x="${xx}" y="${yy}" width="12" height="14" fill="${cols[Math.floor(rnd() * cols.length)]}"/>`;
+    }
+  });
+  return `<svg class="art" viewBox="0 0 960 660" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <linearGradient id="sky${n}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#101c6e"/><stop offset=".5" stop-color="#7a3aa8"/><stop offset=".82" stop-color="#ff8a5c"/><stop offset="1" stop-color="#ffc07a"/></linearGradient>
+      <radialGradient id="sun${n}"><stop offset="0" stop-color="#fff6c8"/><stop offset=".45" stop-color="#ffd070"/><stop offset="1" stop-color="#ffa050" stop-opacity="0"/></radialGradient>
+      <linearGradient id="rd${n}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1a44"/><stop offset="1" stop-color="#0c0818"/></linearGradient>
+    </defs>
+    <rect width="960" height="660" fill="url(#sky${n})"/><circle cx="640" cy="470" r="200" fill="url(#sun${n})"/>
+    <polygon points="-20,560 200,330 420,560" fill="#3b2670"/><polygon points="300,560 560,300 820,560" fill="#2d1d5c"/><polygon points="640,560 840,360 1000,560" fill="#3b2670"/>
+    ${towers}${win}
+    <rect y="560" width="960" height="120" fill="url(#rd${n})"/><polygon points="360,560 600,560 900,680 60,680" fill="#171027"/>
+    <polygon points="474,560 486,560 520,680 440,680" fill="#ffd23f"/><rect y="560" width="960" height="6" fill="#ff2bd6" opacity=".8"/>
+    <g font-family="Heebo, sans-serif" font-weight="800"><rect x="40" y="84" width="260" height="22" rx="11" fill="#000" opacity=".5"/><rect x="44" y="88" width="206" height="14" rx="7" fill="#3dff8b"/>
+    <circle cx="860" cy="170" r="62" fill="#000" opacity=".5" stroke="#fff" stroke-opacity=".5" stroke-width="3"/><circle cx="860" cy="170" r="7" fill="#ff4a3d"/>
+    <text x="920" y="630" text-anchor="end" font-size="54" fill="#fff">24<tspan font-size="30" fill="#cfd8e6"> / 90</tspan></text></g></svg>`;
+}
+
+/* ---- wiring ---- */
+const $ = (id) => document.getElementById(id);
+$('logo').src = LOGO;
+$('base').innerHTML = art();
+$('top2').innerHTML = art();
+
+let lang = (navigator.language || '').toLowerCase().startsWith('he') ? 'he' : 'en';
+try { const saved = localStorage.getItem('duo-lang'); if (saved === 'he' || saved === 'en') lang = saved; } catch (_) { /* ignore */ }
+
+let active = 1;
+const chipsEl = $('chips');
+let xhOn = false, xhIdx = 0;
+const XH = [
+  { style: 'cross', color: '#00ff3c', dot: false, size: 12, gap: 6, thickness: 3 },
+  { style: 'circle', color: '#19e3ff', dot: true, size: 22, thickness: 3, dotSize: 5 },
+  { style: 'tshape', color: '#ffe14d', dot: false, size: 16, gap: 5, thickness: 3 },
+  { style: 'x', color: '#ff3b3b', dot: false, size: 12, gap: 5, thickness: 3 },
+];
+
+function setMatrix(p) {
+  const m = F.buildMatrix({ ...p, preset: 'custom' });
+  const row = (j) => [m[j], m[5 + j], m[10 + j], m[15 + j], m[20 + j]].map((n) => n.toFixed(4)).join(' ');
+  $('duoM').setAttribute('values', `${row(0)} ${row(1)} ${row(2)} 0 0 0 1 0`);
+}
+function renderChips() {
+  const t = TXT[lang];
+  chipsEl.innerHTML = t.presets.map((name, i) => `<button type="button" class="chip" data-p="${i}" aria-pressed="${i === active}">${name}</button>`).join('')
+    + `<button type="button" class="chip xhbtn" id="xhb" aria-pressed="${xhOn}">${t.xh}</button>`;
+}
+function drawXh() {
+  $('xh').hidden = !xhOn;
+  if (xhOn) $('xhsvg').innerHTML = CH.svg({ ...CH.DEFAULT_CROSSHAIR, ...XH[xhIdx % XH.length], enabled: true }, 280);
+}
+function apply() {
+  setMatrix(params(PRESET_IDS[active]));
+  const filtered = $('top2');
+  const v = Number($('split').value);
+  filtered.style.clipPath = `inset(0 ${100 - v}% 0 0)`;
+  $('bar').style.left = v + '%';
+}
+function setLang(l) {
+  lang = l;
+  const t = TXT[l];
+  document.documentElement.lang = l;
+  document.documentElement.dir = l === 'he' ? 'rtl' : 'ltr';
+  document.querySelectorAll('[data-i]').forEach((n) => { n.textContent = t[n.dataset.i]; });
+  document.querySelectorAll('[data-lang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === l)));
+  const ready = !!DOWNLOAD_URL;
+  for (const [a, b] of [['dl', 'dltxt'], ['dl2', 'dltxt2']]) {
+    $(b).textContent = ready ? t.dl : t.dlsoon;
+    $(a).setAttribute('aria-disabled', String(!ready));
+    if (ready) $(a).href = DOWNLOAD_URL; else $(a).removeAttribute('href');
+  }
+  renderChips();
+  try { localStorage.setItem('duo-lang', l); } catch (_) { /* ignore */ }
+}
+chipsEl.addEventListener('click', (e) => {
+  const b = e.target.closest('.chip');
+  if (!b) return;
+  if (b.id === 'xhb') {
+    if (xhOn) xhIdx += 1;
+    xhOn = true; // each press shows the next crosshair style
+    drawXh(); renderChips(); return;
+  }
+  active = Number(b.dataset.p);
+  renderChips(); apply();
+});
+$('split').addEventListener('input', apply);
+document.querySelectorAll('[data-lang]').forEach((b) => b.addEventListener('click', () => setLang(b.dataset.lang)));
+setLang(lang);
+apply();
+drawXh();
+</script>
+
+</body></html>
